@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.exe
+*.obj
+*.o
+/verification/check33
+/verification/full13
+/verification/short13

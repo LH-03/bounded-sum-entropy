@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the preferred manuscript reference and the relevant theorem number."
+title: "Maximum Shannon entropy for bounded integer sums with many summands"
+authors:
+  - name: "Anonymous"
+version: "1.0"
+date-released: "2026-11-29"
+preferred-citation:
+  type: unpublished
+  authors:
+    - name: "Anonymous"
+  title: "Maximum Shannon entropy for bounded integer sums with many summands"
+  year: 2026
+  month: 11
+  version: "1.0"
