@@ -19,3 +19,5 @@ lake env lean AxiomAudit.lean
 `VarianceDecomposition.lean` proves (6). `ShannonNormalizer.lean` combines the Gaussian conditional entropy bound with the fair-binomial score expansion to prove the normalized budget (7) with an explicit absolute constant. It also proves the alphabet-uniform expansion of the candidate `log Z`, with an error of order `n⁻²`. `RoundingVariance.lean` proves (10). `ResidueLoss.lean` proves the partition bound (11) and its single-input localization consequence with explicit absolute constants.
 
 The commands in `AxiomAudit.lean` print the transitive dependencies of the main proved declarations. Each listed declaration uses only `propext`, `Classical.choice`, and `Quot.sound`.
+
+The auxiliary results now include finite Efron-Stein and Gram bounds, endpoint localization, residue Fourier and moment estimates, and complex analytic characteristic-function bounds. These are supporting results; the outstanding parts of Theorems 1.1 and 1.2 remain open.

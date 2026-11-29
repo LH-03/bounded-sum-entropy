@@ -1,3 +1,10 @@
 import BoundedSumEntropy.Collision
 import BoundedSumEntropy.ShannonNormalizer
 import BoundedSumEntropy.VarianceDecomposition
+import BoundedSumEntropy.AnalyticReflection
+import BoundedSumEntropy.FiniteEfronStein
+import BoundedSumEntropy.FiniteGram
+import BoundedSumEntropy.InitialLocalization
+import BoundedSumEntropy.NormalizedCharacteristic
+import BoundedSumEntropy.ProductFrequencyBounds
+import BoundedSumEntropy.ResidueMoments

@@ -18,3 +18,10 @@ import BoundedSumEntropy
 #print axioms BoundedSumEntropy.totalVariation_sq_le_relativeEntropy
 #print axioms BoundedSumEntropy.entropy_budget_of_candidate
 #print axioms BoundedSumEntropy.gridVarianceLoss_decomposition
+#print axioms BoundedSumEntropy.even_analytic_quartic_error
+#print axioms BoundedSumEntropy.finite_function_efronStein
+#print axioms BoundedSumEntropy.finite_gram_bound
+#print axioms BoundedSumEntropy.endpoint_geometry_from_entropy
+#print axioms BoundedSumEntropy.norm_normalizedResidueFactor_le
+#print axioms BoundedSumEntropy.productFrequencyMoment_le
+#print axioms BoundedSumEntropy.norm_centeredResidueMoment_le
