@@ -1,0 +1,9 @@
+import BoundedSumEntropy
+
+#print axioms BoundedSumEntropy.theorem_1_3
+#print axioms BoundedSumEntropy.independentSumMass_eq_coeff
+#print axioms BoundedSumEntropy.weighted_sign_tail
+#print axioms BoundedSumEntropy.recover_inputs
+#print axioms BoundedSumEntropy.shannon_candidate_attained
+#print axioms BoundedSumEntropy.shannon_candidate_lower_bound
+#print axioms BoundedSumEntropy.maximumEntropy_attained
