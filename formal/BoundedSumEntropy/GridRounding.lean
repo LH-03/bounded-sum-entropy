@@ -28,7 +28,7 @@ private theorem floor_grid_up {r : ℕ} (hr : 0 < r) (s : ℕ) :
   · rw [div_lt_iff₀ hr', grid_decomp r s, add_mul]
     linarith
 
-private theorem grid_quotient_pos {r s : ℕ} (hs : 0 < s) (hr : s%r = 0) : 1 ≤ s/r := by
+theorem grid_quotient_pos {r s : ℕ} (hs : 0 < s) (hr : s%r = 0) : 1 ≤ s/r := by
   rcases Nat.eq_zero_or_pos (s/r) with h | h
   · have he := Nat.mod_add_div s r
     simp [h, hr] at he
@@ -69,15 +69,19 @@ private theorem grid_half_not_integer {r : ℕ} (hr : 0 < r) (s k : ℕ) :
     omega
 
 private theorem roundedBin_grid_jitter {m r s : ℕ} {z : ℝ} (hr : 0 < r) (hs : 0 < s)
-    (hz : (z+((m+1:ℕ):ℝ))/2 = (s:ℝ)/r) :
-    (binScore m (roundedBin m (z+(1:ℝ)/r)) + binScore m (roundedBin m (z-(1:ℝ)/r)))/2 ≤
-      gridBinScore m r s := by
+    (hz : (z+((m+1:ℕ):ℝ))/2 = (s:ℝ)/r) (f : ℕ → ℝ) :
+    (f (roundedBin m (z+(1:ℝ)/r)) + f (roundedBin m (z-(1:ℝ)/r)))/2 =
+      (f (s/r) + f (if s%r=0 then s/r-1 else s/r))/2 := by
   have hplus : (z+1/r+((m+1:ℕ):ℝ))/2 = ((s:ℝ)+1/2)/r := by
     linear_combination hz
   have hminus : (z-1/r+((m+1:ℕ):ℝ))/2 = ((s:ℝ)-1/2)/r := by
     linear_combination hz
-  unfold roundedBin gridBinScore
+  unfold roundedBin
   rw [hplus, hminus, floor_grid_up hr, floor_grid_down hr hs]
+
+theorem gridBinScore_jitter_bound (m r s : ℕ) (hs : 0 < s) :
+    (binScore m (s/r) + binScore m (if s%r=0 then s/r-1 else s/r))/2 ≤ gridBinScore m r s := by
+  unfold gridBinScore
   split_ifs with hs0
   · have hk := grid_quotient_pos hs hs0
     have h := binScore_integer_boundary m (s/r-1)
@@ -105,16 +109,18 @@ private theorem jitter_mem {a e y : ℝ} {w : List ℝ} (hy : y ∈ signValues (
   · exact ⟨z+a, List.mem_append_left _ (List.mem_map.mpr ⟨z,hz,rfl⟩), Or.inl (by ring)⟩
   · exact ⟨z-a, List.mem_append_right _ (List.mem_map.mpr ⟨z,hz,rfl⟩), Or.inr (by ring)⟩
 
-/-- If one radius is strictly interior, using the two neighboring half-grid sums
-removes all integer atoms and can only lower the original collision score. -/
-theorem signMean_gridBinScore (m r : ℕ) (hr : 0 < r) (a : ℝ) (w : List ℝ)
+/-- The half-grid shifts permit applying the rounded comparison to symmetric
+orbits with an interior coordinate, provided the score of an integer atom bounds
+the average of the scores on both adjacent bins. -/
+theorem signMean_gridScore_le (m r : ℕ) (hr : 0 < r) (a : ℝ) (w : List ℝ)
     (hw : w.length = m) (ha : |a| ≤ 1-2/(r:ℝ)) (hb : ∀ b ∈ w, |b| ≤ 1)
     (hgrid : ∀ z ∈ signValues (a::w), ∃ s : ℕ, 0 < s ∧ (z+((m+1:ℕ):ℝ))/2 = (s:ℝ)/r)
-    (F : ℝ → ℝ)
-    (hF : ∀ z ∈ signValues (a::w), ∀ s : ℕ, (z+((m+1:ℕ):ℝ))/2 = (s:ℝ)/r → F z = gridBinScore m r s) :
-    1 ≤ signMean (a::w) F := by
+    (f g : ℕ → ℝ) (hsym : ∀ k ≤ m, f (m-k) = f k) (hmono : ∀ k<m/2, f k ≤ f (k+1))
+    (hbdy : ∀ s : ℕ, 0 < s → (f (s/r) + f (if s%r=0 then s/r-1 else s/r))/2 ≤ g s)
+    (F : ℝ → ℝ) (hF : ∀ z ∈ signValues (a::w), ∀ s : ℕ, (z+((m+1:ℕ):ℝ))/2 = (s:ℝ)/r → F z = g s) :
+    signMean (List.replicate m (1:ℝ)) (f ∘ roundedBin m) ≤ signMean (a::w) F := by
   let e := (1:ℝ)/r
-  let f := binScore m ∘ roundedBin m
+  let f' := f ∘ roundedBin m
   have hr' : (0:ℝ) < r := by exact_mod_cast hr
   have he : 0 ≤ e := by dsimp [e]; positivity
   have hbound (d : ℝ) (hd : |d| ≤ e) : ∀ b ∈ (a+d)::w, |b| ≤ 1 := by
@@ -124,9 +130,10 @@ theorem signMean_gridBinScore (m r : ℕ) (hr : 0 < r) (a : ℝ) (w : List ℝ)
       have h' : 2/(r:ℝ) = 2*e := by dsimp [e]; ring
       linarith
     · exact hb b h
-  have hjitter (d : ℝ) (hd : d = e ∨ d = -e) : 1 ≤ signMean ((a+d)::w) f := by
-    rw [← signMean_abs]
-    apply rounded_binScore_at_least_one
+  have hjitter (d : ℝ) (hd : d = e ∨ d = -e) :
+      signMean (List.replicate m (1:ℝ)) f' ≤ signMean ((a+d)::w) f' := by
+    rw [← signMean_abs ((a+d)::w) f']
+    refine signMean_rounded_score_le m _ ?_ ?_ ?_ f hsym hmono
     · simp [hw]
     · intro b h
       obtain ⟨b,hb',rfl⟩ := List.mem_map.mp h
@@ -145,17 +152,17 @@ theorem signMean_gridBinScore (m r : ℕ) (hr : 0 < r) (a : ℝ) (w : List ℝ)
       · rw [← sub_eq_add_neg, hm']; exact (grid_half_not_integer hr s k).2
       · rw [sub_neg_eq_add, hp']; exact (grid_half_not_integer hr s k).1
   calc
-    1 ≤ (signMean ((a+e)::w) f + signMean ((a-e)::w) f)/2 := by
+    _ ≤ (signMean ((a+e)::w) f' + signMean ((a-e)::w) f')/2 := by
       have hp := hjitter e (Or.inl rfl)
-      have hm : 1 ≤ signMean ((a-e)::w) f := by
+      have hm : signMean (List.replicate m (1:ℝ)) f' ≤ signMean ((a-e)::w) f' := by
         simpa only [sub_eq_add_neg] using hjitter (-e) (Or.inr rfl)
       linarith
-    _ = signMean (a::w) (fun z => (f (z+e)+f (z-e))/2) := (signMean_jitter _ _ _ _).symm
+    _ = signMean (a::w) (fun z => (f' (z+e)+f' (z-e))/2) := (signMean_jitter _ _ _ _).symm
     _ ≤ signMean (a::w) F := by
       apply signMean_le
       intro z hz
       obtain ⟨s,hs,hzs⟩ := hgrid z hz
       rw [hF z hz s hzs]
-      exact roundedBin_grid_jitter hr hs hzs
+      exact (roundedBin_grid_jitter hr hs hzs f).le.trans (hbdy s hs)
 
 end BoundedSumEntropy

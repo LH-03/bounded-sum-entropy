@@ -7,3 +7,8 @@ import BoundedSumEntropy
 #print axioms BoundedSumEntropy.shannon_candidate_attained
 #print axioms BoundedSumEntropy.shannon_candidate_lower_bound
 #print axioms BoundedSumEntropy.maximumEntropy_attained
+#print axioms BoundedSumEntropy.symmetric_rounding_variance_deficit
+#print axioms BoundedSumEntropy.residueLoss_partition
+#print axioms BoundedSumEntropy.residueLoss_localizes
+#print axioms BoundedSumEntropy.gridEntropy_gaussian_budget
+#print axioms BoundedSumEntropy.log_factorial_second_order

@@ -92,10 +92,12 @@ private theorem orbit_product_signMean {r : ℕ} (hr : 0 < r) (xs : List (Fin (r
   rw [show F ∘ (fun s : ℕ => 2*(s:ℝ)/(r:ℝ)-xs.length) = f from funext hF]
 
 private theorem headed_orbit_score_ge {m r : ℕ} (hr : 0 < r) (x : Fin (r+1))
-    (hx : 0 < x.val ∧ x.val < r) (xs : List (Fin (r+1))) (hlen : xs.length = m) :
-    1 ≤ polynomialScore (gridBinScore m r) (((x::xs).map orbitPoly).prod) := by
-  let F (z : ℝ) := gridBinScore m r ⌊(r:ℝ)*((z+((m+1:ℕ):ℝ))/2)⌋₊
-  have hF (z : ℝ) (s : ℕ) (hs : (z+((m+1:ℕ):ℝ))/2 = (s:ℝ)/r) : F z = gridBinScore m r s := by
+    (hx : 0 < x.val ∧ x.val < r) (xs : List (Fin (r+1))) (hlen : xs.length = m)
+    (f g : ℕ → ℝ) (hsym : ∀ k ≤ m, f (m-k) = f k) (hmono : ∀ k<m/2, f k ≤ f (k+1))
+    (hbdy : ∀ s : ℕ, 0 < s → (f (s/r) + f (if s%r=0 then s/r-1 else s/r))/2 ≤ g s) :
+    signMean (List.replicate m (1:ℝ)) (f ∘ roundedBin m) ≤ polynomialScore g (((x::xs).map orbitPoly).prod) := by
+  let F (z : ℝ) := g ⌊(r:ℝ)*((z+((m+1:ℕ):ℝ))/2)⌋₊
+  have hF (z : ℝ) (s : ℕ) (hs : (z+((m+1:ℕ):ℝ))/2 = (s:ℝ)/r) : F z = g s := by
     unfold F
     rw [hs, mul_comm, div_mul_cancel₀ _ (by positivity), Nat.floor_natCast]
   have hv : ∀ z ∈ signValues (orbitWeight x :: xs.map orbitWeight),
@@ -108,21 +110,22 @@ private theorem headed_orbit_score_ge {m r : ℕ} (hr : 0 < r) (x : Fin (r+1))
       simp only [orbitValues, List.mem_append, List.mem_map] at hs
       obtain ⟨t,_,rfl⟩ | ⟨t,_,rfl⟩ := hs <;> omega
     exact ⟨s,hpos,by simp only [List.length_cons, hlen]; ring⟩
-  have h := signMean_gridBinScore m r hr (orbitWeight x) (xs.map orbitWeight)
+  have h := signMean_gridScore_le m r hr (orbitWeight x) (xs.map orbitWeight)
     (by simpa using hlen) (orbitWeight_interior hr x hx.1 hx.2)
     (fun b hb => by obtain ⟨i,_,rfl⟩ := List.mem_map.mp hb; exact orbitWeight_abs_le hr i)
-    hv F (fun z _ s hs => hF z s hs)
+    hv f g hsym hmono hbdy F (fun z _ s hs => hF z s hs)
   rw [orbit_product_signMean hr _ _ F (fun s => hF _ s (by simp only [List.length_cons, hlen]; ring))]
   exact h
 
-private theorem all_endpoints_orbit_score_ge {m r : ℕ} (hr : 0 < r) (xs : List (Fin (r+1)))
-    (hlen : xs.length = m+1) (hxs : ∀ x ∈ xs, x.val = 0 ∨ x.val = r) :
-    1 ≤ polynomialScore (gridBinScore m r) ((xs.map orbitPoly).prod) := by
-  let F (z : ℝ) := gridBinScore m r ⌊(r:ℝ)*((z+((m+1:ℕ):ℝ))/2)⌋₊
-  have hF (z : ℝ) (s : ℕ) (hs : (z+((m+1:ℕ):ℝ))/2 = (s:ℝ)/r) : F z = gridBinScore m r s := by
+theorem endpoint_orbit_score {m r : ℕ} (hr : 0 < r) (xs : List (Fin (r+1)))
+    (hlen : xs.length = m) (hxs : ∀ x ∈ xs, x.val = 0 ∨ x.val = r)
+    (f g : ℕ → ℝ) (hg : ∀ k ≤ m, g (k*r) = f k) :
+    polynomialScore g ((xs.map orbitPoly).prod) = signMean (List.replicate m (1:ℝ)) (f ∘ roundedBin m) := by
+  let F (z : ℝ) := g ⌊(r:ℝ)*((z+(m:ℝ))/2)⌋₊
+  have hF (z : ℝ) (s : ℕ) (hs : (z+(m:ℝ))/2 = (s:ℝ)/r) : F z = g s := by
     unfold F
     rw [hs, mul_comm, div_mul_cancel₀ _ (by positivity), Nat.floor_natCast]
-  have hmap : (xs.map orbitWeight).map abs = List.replicate (m+1) (1:ℝ) := by
+  have hmap : (xs.map orbitWeight).map abs = List.replicate m (1:ℝ) := by
     rw [← hlen, List.map_map]
     clear hlen
     induction xs with
@@ -134,34 +137,40 @@ private theorem all_endpoints_orbit_score_ge {m r : ℕ} (hr : 0 < r) (xs : List
         · simp [orbitWeight, h]
         · norm_num [orbitWeight, h, show (r:ℝ) ≠ 0 from by positivity]
       · exact ih (fun y hy => hxs y (List.mem_cons_of_mem _ hy))
-  have he : signMean (List.replicate (m+1) (1:ℝ)) F = 1 := by
-    calc
-      _ = signMean (List.replicate (m+1) (1:ℝ)) (binScore (m+1) ∘ roundedBin (m+1)) := by
-        apply signMean_congr
-        intro z hz
-        obtain ⟨k,_,rfl⟩ := signValues_mem_unit hz
-        have hdiv : ((k*r:ℕ):ℝ)/(r:ℝ) = k := by push_cast; exact mul_div_cancel_right₀ _ (by positivity)
-        rw [hF _ (k*r) (by rw [hdiv]; ring)]
-        rw [Function.comp_apply, roundedBin_unit]
-        simp [gridBinScore, Nat.mul_div_cancel _ hr]
-      _ = 1 := unit_binScore _
-  rw [orbit_product_signMean hr _ _ F (fun s => hF _ s (by rw [hlen]; ring)), ← signMean_abs, hmap, he]
+  rw [orbit_product_signMean hr _ _ F (fun s => hF _ s (by rw [hlen]; ring)), ← signMean_abs, hmap]
+  apply signMean_congr
+  intro z hz
+  obtain ⟨k,hk,rfl⟩ := signValues_mem_unit hz
+  have hdiv : ((k*r:ℕ):ℝ)/(r:ℝ) = k := by push_cast; exact mul_div_cancel_right₀ _ (by positivity)
+  rw [hF _ (k*r) (by rw [hdiv]; ring), Function.comp_apply, roundedBin_unit, hg k hk]
+
+theorem interior_orbit_score_ge {m r : ℕ} (hr : 0 < r) (xs : List (Fin (r+1))) (hlen : xs.length = m+1)
+    (hi : ∃ x ∈ xs, 0 < x.val ∧ x.val < r)
+    (f g : ℕ → ℝ) (hsym : ∀ k ≤ m, f (m-k) = f k) (hmono : ∀ k<m/2, f k ≤ f (k+1))
+    (hbdy : ∀ s : ℕ, 0 < s → (f (s/r) + f (if s%r=0 then s/r-1 else s/r))/2 ≤ g s) :
+    signMean (List.replicate m (1:ℝ)) (f ∘ roundedBin m) ≤ polynomialScore g ((xs.map orbitPoly).prod) := by
+  classical
+  obtain ⟨x,hx,hix⟩ := hi
+  have hperm := List.perm_cons_erase hx
+  rw [(hperm.map orbitPoly).prod_eq]
+  have hlen' : (xs.erase x).length = m := by
+    have h := hperm.length_eq
+    simp only [hlen, List.length_cons] at h
+    omega
+  exact headed_orbit_score_ge hr x hix _ hlen' f g hsym hmono hbdy
 
 theorem orbit_score_ge {m r : ℕ} (hr : 0 < r) (xs : List (Fin (r+1))) (hlen : xs.length = m+1) :
     1 ≤ polynomialScore (gridBinScore m r) ((xs.map orbitPoly).prod) := by
   classical
   by_cases h : ∀ x ∈ xs, x.val = 0 ∨ x.val = r
-  · exact all_endpoints_orbit_score_ge hr xs hlen h
+  · rw [endpoint_orbit_score hr xs hlen h (binScore (m+1)) _ (fun k _ => by
+      simp [gridBinScore, Nat.mul_div_cancel _ hr]), unit_binScore]
   · push Not at h
     obtain ⟨x,hx,hx0,hxr⟩ := h
-    have hperm := List.perm_cons_erase hx
-    rw [(hperm.map orbitPoly).prod_eq]
-    have hlen' : (xs.erase x).length = m := by
-      have h := hperm.length_eq
-      simp only [hlen, List.length_cons] at h
-      omega
-    exact headed_orbit_score_ge hr x ⟨Nat.pos_of_ne_zero hx0,
-      lt_of_le_of_ne (Nat.le_of_lt_succ x.isLt) hxr⟩ _ hlen'
+    rw [← unit_binScore m]
+    exact interior_orbit_score_ge hr xs hlen ⟨x,hx,Nat.pos_of_ne_zero hx0,
+      lt_of_le_of_ne (Nat.le_of_lt_succ x.isLt) hxr⟩ _ _ (binScore_symm m) (binScore_le_succ m)
+      (gridBinScore_jitter_bound m r)
 
 private def reflectMeanLinear (r : ℕ) : ℝ[X] →ₗ[ℝ] ℝ[X] where
   toFun := reflectMean r
@@ -190,9 +199,10 @@ private theorem symmetric_law_decompose {r : ℕ} {p : ℝ[X]} (hp : IsLaw r p)
       rw [← C_mul_X_pow_eq_monomial, ← Polynomial.smul_eq_C_mul, map_smul, Polynomial.smul_eq_C_mul]
       rfl
 
-theorem symmetric_gridBinScore_ge {m r : ℕ} (hr : 0 < r) (p : Fin (m+1) → ℝ[X])
-    (hp : ∀ i, IsLaw r (p i)) (hs : ∀ i, (p i).reflect r = p i) :
-    1 ≤ polynomialScore (gridBinScore m r) (∏ i, p i) := by
+theorem symmetric_orbit_score_ge {m r : ℕ} (p : Fin (m+1) → ℝ[X])
+    (hp : ∀ i, IsLaw r (p i)) (hs : ∀ i, (p i).reflect r = p i) (f : ℕ → ℝ) (v : ℝ)
+    (hOrb : ∀ xs : List (Fin (r+1)), xs.length = m+1 → v ≤ polynomialScore f (xs.map orbitPoly).prod) :
+    v ≤ polynomialScore f (∏ i, p i) := by
   classical
   let S := Fintype.piFinset (fun _ : Fin (m+1) => (univ : Finset (Fin (r+1))))
   let w (x : Fin (m+1) → Fin (r+1)) := ∏ i, (p i).coeff (x i).val
@@ -210,17 +220,20 @@ theorem symmetric_gridBinScore_ge {m r : ℕ} (hr : 0 < r) (p : Fin (m+1) → �
     simp_rw [h, prod_const_one]
   rw [hsProd, map_sum]
   calc
-    1 = ∑ x ∈ S, w x := hsum.symm
+    v = ∑ x ∈ S, w x * v := by rw [← sum_mul, hsum, one_mul]
     _ ≤ _ := by
       apply sum_le_sum
       intro x _
       rw [Finset.prod_mul_distrib, ← map_prod, polynomialScore_C_mul]
-      change w x ≤ w x * polynomialScore (gridBinScore m r) (∏ i, orbitPoly (x i))
+      change w x * v ≤ w x * polynomialScore f (∏ i, orbitPoly (x i))
       have hw : 0 ≤ w x := prod_nonneg (fun i _ => (hp i).nonneg _)
-      have horb := orbit_score_ge (m := m) hr (List.ofFn x) (by simp)
+      have horb := hOrb (List.ofFn x) (by simp)
       rw [List.map_ofFn, List.prod_ofFn] at horb
-      calc
-        w x = w x * 1 := (mul_one _).symm
-        _ ≤ _ := mul_le_mul_of_nonneg_left horb hw
+      exact mul_le_mul_of_nonneg_left horb hw
+
+theorem symmetric_gridBinScore_ge {m r : ℕ} (hr : 0 < r) (p : Fin (m+1) → ℝ[X])
+    (hp : ∀ i, IsLaw r (p i)) (hs : ∀ i, (p i).reflect r = p i) :
+    1 ≤ polynomialScore (gridBinScore m r) (∏ i, p i) :=
+  symmetric_orbit_score_ge p hp hs _ _ (orbit_score_ge hr)
 
 end BoundedSumEntropy

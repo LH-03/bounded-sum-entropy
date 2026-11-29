@@ -1,2 +1,5 @@
 import BoundedSumEntropy.Collision
-import BoundedSumEntropy.ShannonCandidate
+import BoundedSumEntropy.EntropyBudget
+import BoundedSumEntropy.ResidueLoss
+import BoundedSumEntropy.EvenMoments
+import BoundedSumEntropy.StirlingRemainder
