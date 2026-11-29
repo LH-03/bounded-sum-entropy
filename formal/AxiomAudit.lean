@@ -12,3 +12,9 @@ import BoundedSumEntropy
 #print axioms BoundedSumEntropy.residueLoss_localizes
 #print axioms BoundedSumEntropy.gridEntropy_gaussian_budget
 #print axioms BoundedSumEntropy.log_factorial_second_order
+#print axioms BoundedSumEntropy.fairBinomialScore_expansion
+#print axioms BoundedSumEntropy.fair_binomial_entropy_asymptotic
+#print axioms BoundedSumEntropy.shannon_normalizer_asymptotic
+#print axioms BoundedSumEntropy.totalVariation_sq_le_relativeEntropy
+#print axioms BoundedSumEntropy.entropy_budget_of_candidate
+#print axioms BoundedSumEntropy.gridVarianceLoss_decomposition

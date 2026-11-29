@@ -1,5 +1,3 @@
 import BoundedSumEntropy.Collision
-import BoundedSumEntropy.EntropyBudget
-import BoundedSumEntropy.ResidueLoss
-import BoundedSumEntropy.EvenMoments
-import BoundedSumEntropy.StirlingRemainder
+import BoundedSumEntropy.ShannonNormalizer
+import BoundedSumEntropy.VarianceDecomposition
