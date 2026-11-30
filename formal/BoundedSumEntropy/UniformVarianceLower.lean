@@ -2369,7 +2369,7 @@ private theorem uniform_variance_lower_large_r {m r : ℕ} [NeZero r] (hm : 1 �
                 convert h4 using 1
                 unfold smoothAvg
                 congr 1; funext u₁; congr 1; funext u₂; congr 1; funext u₃; congr 1; funext u₄
-                ring
+                ring_nf
             _ = 1 / 4 := by rw [← sum_mul, horb_law.sum_coeff, one_mul]
         linarith
     have hsum_le := sum_le_sum (s := univ) (fun xs _ => mul_le_mul_of_nonneg_left (hper_orbit xs) (hwt_nn xs))

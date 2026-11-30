@@ -1,6 +1,6 @@
 # Rényi entropy, symmetric pairs and two uses of the channel
 
-Anonymous companion to *Maximum Shannon entropy for bounded integer sums with many summands*, version 1.0, 28 November 2026. The $X_i$ are independent on $\{0,\ldots,r\}$. Use $b_d$, $S$, $K$, $J$ and $d_j$ from [the manuscript](../paper.md). A symmetric input is invariant under $x\mapsto r-x$.
+Anonymous companion to *Maximum Shannon entropy for bounded integer sums with many summands*, version 1.1, 30 November 2026. The $X_i$ are independent on $\{0,\ldots,r\}$. Use $b_d$, $S$, $K$, $J$ and $d_j$ from [the manuscript](../paper.md). A symmetric input is invariant under $x\mapsto r-x$.
 
 ## R.1. All positive orders under symmetry
 

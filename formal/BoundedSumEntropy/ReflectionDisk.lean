@@ -118,6 +118,4 @@ theorem norm_reflectionDifference_le {m r : ℕ} (hm : 1 ≤ m) (hr : 2 ≤ r)
   obtain ⟨h, hreflect⟩ := norm_reflectionFrequencySum_pair_le hm hr p hp hH hz
   exact (norm_sub_le _ _).trans ((add_le_add h hreflect).trans_eq (by ring))
 
-#print axioms norm_reflectionDifference_le
-
 end BoundedSumEntropy

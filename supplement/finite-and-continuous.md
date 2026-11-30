@@ -1,6 +1,6 @@
 # Finite certificates and the continuous problem
 
-Anonymous companion to *Maximum Shannon entropy for bounded integer sums with many summands*, version 1.0, 28 November 2026. Labels in this file have prefix F. The notation $M_{n,r},h_d,A_d,Z_{n,r}$ is defined in Section 1 of [the manuscript](../paper.md). Entropies are in nats unless bits are specified.
+Anonymous companion to *Maximum Shannon entropy for bounded integer sums with many summands*, version 1.1, 30 November 2026. Labels in this file have prefix F. The notation $M_{n,r},h_d,A_d,Z_{n,r}$ is defined in Section 1 of [the manuscript](../paper.md). Entropies are in nats unless bits are specified.
 
 ## F.1. Four unrestricted finite cases
 

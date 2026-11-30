@@ -201,6 +201,4 @@ theorem reflectionDifference_quadratic_lower :
       mul_le_mul_of_nonpos_left hsq (neg_nonpos.mpr (by positivity))
     _ = _ := by rw [div_eq_mul_inv, ← one_div, hR]; ring
 
-#print axioms reflectionDifference_quadratic_lower
-
 end BoundedSumEntropy

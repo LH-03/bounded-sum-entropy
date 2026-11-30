@@ -1,6 +1,6 @@
 # Rare interior symbols and a common inward step
 
-Anonymous companion to *Maximum Shannon entropy for bounded integer sums with many summands*, version 1.0, 28 November 2026. Use $m=n-1$ and $A_j=e^{H(\operatorname{Bin}(j,1/2))}$ as in [the manuscript](../paper.md). A full last alphabet is $0,\ldots,r$ and a short one is $0,\ldots,r-1$. Its continuous counterpart is $[0,1]$. The conditional-variance proof of the manuscript's Theorem 1.1 is independent of this supplement.
+Anonymous companion to *Maximum Shannon entropy for bounded integer sums with many summands*, version 1.1, 30 November 2026. Use $m=n-1$ and $A_j=e^{H(\operatorname{Bin}(j,1/2))}$ as in [the manuscript](../paper.md). A full last alphabet is $0,\ldots,r$ and a short one is $0,\ldots,r-1$. Its continuous counterpart is $[0,1]$. The conditional-variance proof of the manuscript's Theorem 1.1 is independent of this supplement.
 
 ## B.1. An alphabet-uniform local theorem
 

@@ -72,6 +72,4 @@ theorem scaledChar_frequency_sum {r : ℕ} (hr : 0 < r) (p : ℝ[X]) (z : ℂ) :
   simp_rw [mul_ite, mul_zero, sum_filter]
   simp only [mul_sum, mul_ite, mul_zero, mul_comm _ (r : ℂ)]
 
-#print axioms scaledChar_frequency_sum
-
 end BoundedSumEntropy

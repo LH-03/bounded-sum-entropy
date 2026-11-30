@@ -18,7 +18,9 @@ lake env lean AxiomAudit.lean
 ```
 
 The Lake configuration sets `warningAsError = true`, so warnings are treated as
-build failures. The final command prints the transitive axiom dependencies of
+build failures. A clean full build of the project modules takes several minutes
+on the largest analytic files (`PerturbedBinomialScore`, `ExactShannon`, and
+`UniformShannon`). The final command prints the transitive axiom dependencies of
 36 selected declarations, including all three main theorems. Inspect its actual
 output when independently reproducing the audit.
 
@@ -31,6 +33,10 @@ output when independently reproducing the audit.
 | [Theorem 1.3](../paper.md#theorem-1-3): minimum collision probability | `BoundedSumEntropy.theorem_1_3` in [`Collision.lean`](BoundedSumEntropy/Collision.lean) | Proves the sharp collision minimum, attainment, and the necessary and sufficient equality classification on the full input simplex for all `n,r ≥ 2`. |
 
 ## Supporting modules
+
+The library comprises 53 modules under `BoundedSumEntropy/`, all transitively
+imported by [`BoundedSumEntropy.lean`](BoundedSumEntropy.lean). Key entry
+modules by manuscript section:
 
 - **Probability model and candidate:** `Independent.lean` defines the independent integer sum and product simplex; `ShannonCandidate.lean` proves the proposed input distribution is valid and attains `log Z_{n,r}`.
 - **Entropy and rounding (Section 2):** `VarianceDecomposition.lean`, `EntropyBudget.lean`, `ShannonNormalizer.lean`, `RoundingVariance.lean`, and `ResidueLoss.lean`.
@@ -52,7 +58,8 @@ Lean checks the *formal statements actually written in the project*. Before
 citing the manuscript as formally verified, independently compare the Lean
 definitions, quantified hypotheses, conclusions, and equality cases against the
 English statements in `paper.md`. Successful compilation does not on its own
-establish novelty, significance, or independent peer review.
+establish novelty, significance, or independent peer review. The Lean 4
+formalization was completed with GPT-6.2 Sol and Gemini 4 Neon.
 
 The supplementary finite-case C++ certificates and Python calculations have
 a separate [verification guide](../verification/README.md).

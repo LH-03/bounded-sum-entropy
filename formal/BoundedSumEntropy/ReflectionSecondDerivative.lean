@@ -2,7 +2,6 @@ import BoundedSumEntropy.ReflectionDisk
 import BoundedSumEntropy.ReflectionOrthogonality
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 
-set_option linter.unusedSimpArgs false
 noncomputable section
 open Finset Polynomial Complex
 open scoped BigOperators Topology

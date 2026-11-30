@@ -1,6 +1,6 @@
 # Verifying the calculations
 
-The main paper's three theorems are proved analytically. The Python programs exercise identities and examples. The two C++ programs certify whole regions of continuous probability space for the supplementary finite theorems. Their analytic terminal cases are part of the proofs.
+The main paper's three theorems are proved analytically and verified in [Lean 4](../formal/README.md). The Python programs exercise identities and examples. The two C++ programs certify whole regions of continuous probability space for the supplementary finite theorems. Their analytic terminal cases are part of the proofs.
 
 Run the commands below from this directory. The Python checks require Python 3.10 or later and its standard library. The shell examples for C++ assume GCC or Clang on a system supporting 128-bit integers. On Windows, a current x64 MSVC Developer Command Prompt also works. For MSVC use /O2 /EHsc /fp:precise, select /std:c++17 or /std:c++20, and write preprocessor defines as /DNAME=value.
 

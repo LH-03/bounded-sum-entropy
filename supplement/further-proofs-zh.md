@@ -1,6 +1,6 @@
 # Additional structural results with proofs in Chinese
 
-Anonymous companion to *Maximum Shannon entropy for bounded integer sums with many summands*, version 1.0, 28 November 2026. These additional proofs retain their original equation labels. They are independent of the three main theorems as proof inputs. Sections 21 and 22.6 use results proved in the English manuscript.
+Anonymous companion to *Maximum Shannon entropy for bounded integer sums with many summands*, version 1.1, 30 November 2026. These additional proofs retain their original equation labels. They are independent of the three main theorems as proof inputs. Sections 21 and 22.6 use results proved in the English manuscript.
 
 | Result | Where to find it |
 |---|---|

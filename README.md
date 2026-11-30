@@ -1,16 +1,16 @@
 # Maximum Shannon entropy for bounded integer sums with many summands
 
-[Read the English manuscript](paper.md) · [Lean formalization](formal/README.md) · [BibTeX entry](CITATION.bib) · [Verification guide](verification/README.md)
+[Manuscript (PDF)](paper.pdf) · [Word (.docx)](paper.docx) · [LaTeX](paper.tex) · [Markdown](paper.md) · [Lean formalization](formal/README.md) · [BibTeX](CITATION.bib) · [Verification guide](verification/README.md)
 
-Anonymous manuscript for review, version 1.0, 28 November 2026. Each user independently selects an integer from zero to $r$. The receiver observes their sum. The manuscript studies which input distributions maximize its entropy and which minimize the probability of seeing the same sum twice.
+Anonymous manuscript for review, version 1.1, 30 November 2026. Each user independently selects an integer from zero to $r$. The receiver observes their sum. The manuscript studies which input distributions maximize its entropy and which minimize the probability of seeing the same sum twice.
 
-| Result | Scope | Citation in version 1.0 |
+| Result | Scope | Citation in version 1.1 |
 |---|---|---|
 | Kovačević's Shannon entropy conjecture holds exactly, with all equality cases | $n\ge C r^8$ for an absolute constant $C$ | [Theorem 1.1](paper.md#theorem-1-1) |
 | The difference between the optimum and the conjecture is $O(n^{-41/40})$, with quantitative control of the input laws | Every alphabet, including $r$ growing arbitrarily with $n$ | [Theorem 1.2](paper.md#theorem-1-2) |
 | Exact minimum collision probability and unique input configuration up to permutation | All $n,r\ge2$ | [Theorem 1.3](paper.md#theorem-1-3) |
 
-The unrestricted Shannon conjecture is open in this work. For example, the results leave the case of three independent users choosing freely from seven symbols unresolved. The three main theorems have analytic proofs and corresponding Lean 4 formal proofs in [the formalization project](formal/README.md), including reproducible build and axiom-audit instructions. The computational certificates concern additional finite problems. The manuscript records the role of AI in the research and has not received independent peer review. Formal compilation and manuscript-to-Lean statement equivalence should be independently reproduced and checked.
+The unrestricted Shannon conjecture is open in this work. For example, the results leave the case of three independent users choosing freely from seven symbols unresolved. The three main theorems have analytic proofs and corresponding Lean 4 formal proofs in [the formalization project](formal/README.md), including reproducible build and axiom-audit instructions. The computational certificates concern additional finite problems. The manuscript records the role of AI models (GPT-6.2 Astra for the core manuscript and computational materials; GPT-6.2 Sol and Gemini 4 Neon for the Lean 4 formalization) and has not received independent peer review. Formal compilation and manuscript-to-Lean statement equivalence should be independently reproduced and checked.
 
 ## Companion materials
 
@@ -25,4 +25,4 @@ The unrestricted Shannon conjecture is open in this work. For example, the resul
 
 ## Citing this manuscript
 
-Anonymous. *Maximum Shannon entropy for bounded integer sums with many summands*. Research manuscript, version 1.0, 28 November 2026. A theorem or proposition number identifies the precise statement, for example “Theorem 1.1” in the paper or “Proposition B.2” in the common-step supplement. The repository tag for this text is **v1.0**. The [BibTeX entry](CITATION.bib) records its status as an unpublished manuscript. The [citation metadata](CITATION.cff) provides the same preferred reference for repository tools.
+Anonymous. *Maximum Shannon entropy for bounded integer sums with many summands*. Research manuscript, version 1.1, 30 November 2026. A theorem or proposition number identifies the precise statement, for example “Theorem 1.1” in the paper or “Proposition B.2” in the common-step supplement. The repository tag for this release is **v1.1** (**v1.0** is preserved as the initial analytic-proof snapshot prior to the Lean 4 formalization). The [BibTeX entry](CITATION.bib) records its status as an unpublished manuscript. The [citation metadata](CITATION.cff) provides the same preferred reference for repository tools.

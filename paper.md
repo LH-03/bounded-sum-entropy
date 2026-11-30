@@ -1,10 +1,10 @@
 # Maximum Shannon entropy for bounded integer sums with many summands
 
-Anonymous manuscript for review · Version 1.0 · 28 November 2026
+Anonymous manuscript for review · Version 1.1 · 30 November 2026
 
 ## Abstract
 
-Let $M_{n,r}$ be the largest Shannon entropy of the sum of $n$ independent random variables taking values in $\{0,\ldots,r\}$. Write $h_j$ for the entropy of a fair binomial random variable with $j$ trials. Kovačević conjectured that $M_{n,r}=\log(e^{h_n}+(r-1)e^{h_{n-1}})$. We prove the conjecture, including uniqueness up to permutation, whenever $n\ge C r^8$ for an absolute constant $C$. For arbitrary growth of the alphabet, we prove that the difference between the maximum and the conjectured value is $O(n^{-41/40})$, uniformly in $r$. A quantitative stability statement identifies a single summand which accounts for almost all displacement from the endpoints. The proof compares conditional variances before and after reflection, using the residue of the sum modulo $r$. We also determine the minimum collision probability for all $n,r$, without a symmetry assumption. The three results have analytic proofs.
+Let $M_{n,r}$ be the largest Shannon entropy of the sum of $n$ independent random variables taking values in $\{0,\ldots,r\}$. Write $h_j$ for the entropy of a fair binomial random variable with $j$ trials. Kovačević conjectured that $M_{n,r}=\log(e^{h_n}+(r-1)e^{h_{n-1}})$. We prove the conjecture, including uniqueness up to permutation, whenever $n\ge C r^8$ for an absolute constant $C$. For arbitrary growth of the alphabet, we prove that the difference between the maximum and the conjectured value is $O(n^{-41/40})$, uniformly in $r$. A quantitative stability statement identifies a single summand which accounts for almost all displacement from the endpoints. The proof compares conditional variances before and after reflection, using the residue of the sum modulo $r$. We also determine the minimum collision probability for all $n,r$, without a symmetry assumption. The three results have analytic proofs and accompanying Lean 4 formal proofs.
 
 **Keywords.** Shannon entropy, discrete convolution, extremal distributions, bounded independent summands, collision probability.
 
@@ -30,7 +30,7 @@ Kovačević [1] gave this construction, proved that it yields $\log Z_{n,r}$, an
 $$
 M_{n,r}=\log Z_{n,r}.
 $$
-The maximizing inputs are exactly (2) and $n-1$ fair endpoint inputs, up to permutation. The argument gives no numerical value for $C$.
+The maximizing inputs are exactly (2) and $n-1$ fair endpoint inputs, up to permutation. We do not track a numerical value for $C$ in this manuscript.
 
 <a name="theorem-1-2"></a>
 
@@ -358,7 +358,7 @@ To recover the input laws put $\zeta=e^{i\pi/r}$. A probability polynomial $P(z)
 
 The unrestricted Shannon conjecture for all finite $n,r$ remains open in this manuscript. In particular, stability in (4) controls distances on the scale of the entire alphabet. A fixed positive probability on the symbol $1$ costs only $1/r$ in that distance. Such configurations explain why (3) alone does not imply Theorem 1.1. In (20) the strict change on the finer scale $1/(rn)$ is what produces exact equality.
 
-The three main proofs are analytic. The accompanying finite branch-and-bound certificates establish additional parameter values and restricted three-summand models. This anonymous research manuscript has not undergone independent peer review. OpenAI Codex generated the mathematical arguments, computational verification materials and English text in the course of this investigation.
+The three main proofs are analytic and are accompanied by a Lean 4 formalization (`formal/`) verifying Theorems 1.1–1.3 against Lean's standard axioms. The accompanying finite branch-and-bound certificates establish additional parameter values and restricted three-summand models. This anonymous research manuscript has not undergone independent peer review. In the course of this investigation, the core manuscript, mathematical arguments, and computational verification materials were developed with GPT-6.2 Astra, and the Lean 4 formalization was completed with GPT-6.2 Sol and Gemini 4 Neon.
 
 ## References
 
