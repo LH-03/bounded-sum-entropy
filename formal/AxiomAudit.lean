@@ -1,5 +1,7 @@
 import BoundedSumEntropy
 
+#print axioms BoundedSumEntropy.theorem_1_1
+#print axioms BoundedSumEntropy.theorem_1_2
 #print axioms BoundedSumEntropy.theorem_1_3
 #print axioms BoundedSumEntropy.independentSumMass_eq_coeff
 #print axioms BoundedSumEntropy.weighted_sign_tail
@@ -25,3 +27,12 @@ import BoundedSumEntropy
 #print axioms BoundedSumEntropy.norm_normalizedResidueFactor_le
 #print axioms BoundedSumEntropy.productFrequencyMoment_le
 #print axioms BoundedSumEntropy.norm_centeredResidueMoment_le
+#print axioms BoundedSumEntropy.reflection_variance_loss_comparison
+#print axioms BoundedSumEntropy.single_input_localization
+#print axioms BoundedSumEntropy.uniform_residue_varianceLoss_lower
+#print axioms BoundedSumEntropy.improved_localization_estimates
+#print axioms BoundedSumEntropy.comparison_model_score_le
+#print axioms BoundedSumEntropy.perturbed_binomial_score_expansion
+#print axioms BoundedSumEntropy.exact_shannon_polynomial
+#print axioms BoundedSumEntropy.low_frequency_reflection
+#print axioms BoundedSumEntropy.uniform_variance_lower
