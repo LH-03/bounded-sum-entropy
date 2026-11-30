@@ -1,6 +1,15 @@
 # Lean formalization
 
-The project uses Lean 4.34.0 and the mathlib revision recorded in `lake-manifest.json`. With [Elan](https://github.com/leanprover/elan) installed, run these commands from `formal/`.
+This directory contains the Lean 4 formalization accompanying
+[Maximum Shannon entropy for bounded integer sums with many summands](../paper.md).
+The formalization includes declarations and proofs for all three main theorems,
+together with their supporting finite-probability, entropy, reflection, and Fourier arguments.
+
+## Reproduce the verification
+
+The project pins Lean **4.34.0** in `lean-toolchain` and its mathlib dependencies in
+`lake-manifest.json`. Install [Elan](https://github.com/leanprover/elan), then run from
+this `formal/` directory:
 
 ```sh
 lake exe cache get
@@ -8,16 +17,42 @@ lake build
 lake env lean AxiomAudit.lean
 ```
 
-| Manuscript result | Lean coverage |
-| --- | --- |
-| Theorem 1.1, eventual exactness | The probability model, existence of the maximum, and the exact candidate construction are proved. The eventual upper bound and its equality classification are open in Lean. |
-| Theorem 1.2, uniform approximation and stability | The lower bound in (3) is proved. The uniform upper bound, equivalent asymptotic expansion, and the three estimates in (4) are open in Lean. |
-| Theorem 1.3, minimum collision probability | `BoundedSumEntropy.theorem_1_3` proves the exact minimum, attainment, and both directions of the equality classification on the full probability simplex. |
+The Lake configuration sets `warningAsError = true`, so warnings are treated as
+build failures. The final command prints the transitive axiom dependencies of
+36 selected declarations, including all three main theorems. Inspect its actual
+output when independently reproducing the audit.
 
-`Independent.lean` supplies the finite product law by summing tuple probabilities over each ordinary integer sum. It proves that this law is exactly the coefficient vector of the corresponding polynomial product and that the independent-copy collision probability is its squared Euclidean norm. The collision proof uses coefficientwise reflection averaging, a sharp weighted-sign tail bound, a finite half-grid perturbation at integer atoms, and recovery of the inputs from a root of the output polynomial. `ShannonCandidate.lean` proves that the candidate of (2) is a probability law and realizes exactly `log Z`.
+## Main theorem coverage
 
-`VarianceDecomposition.lean` proves (6). `ShannonNormalizer.lean` combines the Gaussian conditional entropy bound with the fair-binomial score expansion to prove the normalized budget (7) with an explicit absolute constant. It also proves the alphabet-uniform expansion of the candidate `log Z`, with an error of order `n⁻²`. `RoundingVariance.lean` proves (10). `ResidueLoss.lean` proves the partition bound (11) and its single-input localization consequence with explicit absolute constants.
+| Manuscript result | Formal declaration | Coverage |
+| --- | --- | --- |
+| [Theorem 1.1](../paper.md#theorem-1-1): eventual exactness and uniqueness | `BoundedSumEntropy.theorem_1_1` in [`ExactShannon.lean`](BoundedSumEntropy/ExactShannon.lean) | For `n ≥ C r^8`, proves the maximum Shannon entropy is `log Z_{n,r}` on the full input simplex and characterizes **all** equality cases, up to permutation. |
+| [Theorem 1.2](../paper.md#theorem-1-2): uniform approximation and stability | `BoundedSumEntropy.theorem_1_2` in [`UniformShannon.lean`](BoundedSumEntropy/UniformShannon.lean) | Proves the uniform `O(n^{-41/40})` gap and asymptotic expansion, and all three stability estimates in equation (4). Its `wasserstein1` is defined by the infimum of transport costs over finite couplings. |
+| [Theorem 1.3](../paper.md#theorem-1-3): minimum collision probability | `BoundedSumEntropy.theorem_1_3` in [`Collision.lean`](BoundedSumEntropy/Collision.lean) | Proves the sharp collision minimum, attainment, and the necessary and sufficient equality classification on the full input simplex for all `n,r ≥ 2`. |
 
-The commands in `AxiomAudit.lean` print the transitive dependencies of the main proved declarations. Each listed declaration uses only `propext`, `Classical.choice`, and `Quot.sound`.
+## Supporting modules
 
-The auxiliary results now include finite Efron-Stein and Gram bounds, endpoint localization, residue Fourier and moment estimates, and complex analytic characteristic-function bounds. These are supporting results; the outstanding parts of Theorems 1.1 and 1.2 remain open.
+- **Probability model and candidate:** `Independent.lean` defines the independent integer sum and product simplex; `ShannonCandidate.lean` proves the proposed input distribution is valid and attains `log Z_{n,r}`.
+- **Entropy and rounding (Section 2):** `VarianceDecomposition.lean`, `EntropyBudget.lean`, `ShannonNormalizer.lean`, `RoundingVariance.lean`, and `ResidueLoss.lean`.
+- **Localization (Sections 3–4):** `ReflectionSecondDerivative.lean`, `ConditionalVarianceDeviation.lean`, `SingleInputLocalization.lean`, `UniformResidueBound.lean`, and `ImprovedEstimates.lean`.
+- **Eventual exactness (Section 5):** `ComparisonModel.lean`, `PerturbedBinomialScore.lean`, and `ExactShannon.lean`.
+- **Uniform stability (Section 6):** `LowFrequencyReflection.lean`, `FourierSmoothing.lean`, `UniformVarianceLower.lean`, and `UniformShannon.lean`.
+- **Collision probability (Section 7):** `CollisionReflection.lean`, `CollisionOrbits.lean`, `CollisionCandidate.lean`, `FactorRecovery.lean`, and `Collision.lean`.
+
+The top-level [`BoundedSumEntropy.lean`](BoundedSumEntropy.lean) imports the main
+proof modules. [`AxiomAudit.lean`](AxiomAudit.lean) checks the theorem
+dependencies using `#print axioms`. The reported complete-build and axiom-audit
+results are reproducible using the commands above; the corresponding source
+declarations can be inspected directly. The expected axiom set is the standard
+`propext`, `Classical.choice`, and `Quot.sound`, with no project-specific axioms.
+
+## Scope of verification
+
+Lean checks the *formal statements actually written in the project*. Before
+citing the manuscript as formally verified, independently compare the Lean
+definitions, quantified hypotheses, conclusions, and equality cases against the
+English statements in `paper.md`. Successful compilation does not on its own
+establish novelty, significance, or independent peer review.
+
+The supplementary finite-case C++ certificates and Python calculations have
+a separate [verification guide](../verification/README.md).
