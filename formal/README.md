@@ -5,6 +5,14 @@ This directory contains the Lean 4 formalization accompanying
 The formalization includes declarations and proofs for all three main theorems,
 together with their supporting finite-probability, entropy, reflection, and Fourier arguments.
 
+Version 1.2 reorganizes the manuscript. The declarations for Theorems 1.1–1.3
+and their Lean proofs are unchanged from version 1.1. The correspondence is
+at the level of the mathematical statements. For example, Section 7.1 of
+the paper now gives a direct autocorrelation calculation for reflection.
+The full-support argument in Section 6.5, Appendix B and the additional
+propositions are separate analytic arguments. The audit below does not
+certify every intermediate assertion in this expanded exposition.
+
 ## Reproduce the verification
 
 The project pins Lean **4.34.0** in `lean-toolchain` and its mathlib dependencies in
@@ -14,7 +22,7 @@ this `formal/` directory:
 ```sh
 lake exe cache get
 lake build
-lake env lean AxiomAudit.lean
+lake env lean -DwarningAsError=true AxiomAudit.lean
 ```
 
 The Lake configuration sets `warningAsError = true`, so warnings are treated as
@@ -47,9 +55,8 @@ modules by manuscript section:
 
 The top-level [`BoundedSumEntropy.lean`](BoundedSumEntropy.lean) imports the main
 proof modules. [`AxiomAudit.lean`](AxiomAudit.lean) checks the theorem
-dependencies using `#print axioms`. The reported complete-build and axiom-audit
-results are reproducible using the commands above; the corresponding source
-declarations can be inspected directly. The expected axiom set is the standard
+dependencies using `#print axioms`. Use the commands above to reproduce the build and audit. Each declaration
+can also be inspected directly. The expected axiom set is the standard
 `propext`, `Classical.choice`, and `Quot.sound`, with no project-specific axioms.
 
 ## Scope of verification

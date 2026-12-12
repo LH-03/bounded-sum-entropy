@@ -3,13 +3,15 @@ message: "Please cite the preferred manuscript reference and the relevant theore
 title: "Maximum Shannon entropy for bounded integer sums with many summands"
 authors:
   - name: "Anonymous"
-version: "1.1"
-date-released: "2026-11-30"
+version: "1.2"
+repository-code: "https://github.com/LH-03/bounded-sum-entropy"
+date-released: "2026-12-12"
 preferred-citation:
   type: unpublished
   authors:
     - name: "Anonymous"
   title: "Maximum Shannon entropy for bounded integer sums with many summands"
+  url: "https://github.com/LH-03/bounded-sum-entropy"
   year: 2026
-  month: 11
-  version: "1.1"
+  month: 12
+  version: "1.2"
